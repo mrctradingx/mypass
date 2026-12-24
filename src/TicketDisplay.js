@@ -100,7 +100,7 @@ function TicketDisplay({ events }) {
       </div>
       <div className="ticket-card">
         <div className="ticket-header">
-          <span>RENEWAL Seat</span>
+          <span>ENTRY TICKET/span>
           <span className="info-icon">i</span>
         </div>
         <div className="ticket-details">
