@@ -64,7 +64,8 @@ function TicketDisplay({ events }) {
     generateBarcode();
     const interval = setInterval(generateBarcode, 15000);
     return () => clearInterval(interval);
-  }, [currentTicketIndex, tickets, generateBarcode]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentTicketIndex, tickets]);
 
   if (!event || tickets.length === 0) return <p>Event or tickets not found</p>;
 
