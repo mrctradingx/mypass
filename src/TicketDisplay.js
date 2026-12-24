@@ -94,63 +94,66 @@ function TicketDisplay({ events }) {
 
   return (
     <div className="ticket-display">
-      <div className="event-info">
-        <h2>{ticket.eventName}</h2>
-        <p>{ticket.eventDateTime} - {ticket.eventLocation}</p>
-      </div>
-      <div className="ticket-card">
-        <div className="ticket-header">
-          <span>ENTRY TICKET/span>
-          <span className="info-icon">i</span>
+      <div className="ticket-container">
+        <div className="event-info">
+          <h2>{ticket.eventName}</h2>
+          <p className="event-date">{ticket.eventDateTime}</p>
+          <p className="event-location">{ticket.eventLocation}</p>
         </div>
-        <div className="ticket-details">
-          <div>
-            <span>SEC</span>
-            <h3>{ticket.section}</h3>
+        <div className="ticket-card">
+          <div className="ticket-header">
+            <span>TICKET</span>
+            <span className="info-icon">i</span>
           </div>
-          <div>
-            <span>ROW</span>
-            <h3>{ticket.row}</h3>
-          </div>
-          <div>
-            <span>SEAT</span>
-            <h3>{ticket.seat}</h3>
-          </div>
-        </div>
-        <p className="admission">Standard Admission</p>
-        {error && <p className="error">{error}</p>}
-        <div className="barcode-container">
-          <canvas ref={canvasRef} style={{ display: 'none' }} />
-          {barcodeSrc && !error && (
-            <>
-              <img src={barcodeSrc} alt="SafeTix Barcode" />
-              <div className="scan-effect"></div>
-            </>
-          )}
-        </div>
-        <p className="warning">Screenshots won't get you in.</p>
-        <div className="ticket-navigation">
-          <button onClick={handlePrevTicket} disabled={currentTicketIndex === 0}>
-            &lt;
-          </button>
-          <span>{currentTicketIndex + 1} of {tickets.length}</span>
-          <button onClick={handleNextTicket} disabled={currentTicketIndex === tickets.length - 1}>
-            &gt;
-          </button>
-        </div>
-        <div className="ticket-links">
-          <h3>Individual Ticket Links:</h3>
-          {tickets.map((t, index) => (
-            <div key={t.seatId}>
-              <Link
-                to={`/${eventId}/${t.seatId}`}
-                onClick={() => handleTicketSelect(index)}
-                className={currentTicketIndex === index ? 'active' : ''}
-              >
-                Ticket for Seat {t.seat}
-              </Link>
+          <div className="ticket-details">
+            <div>
+              <span>SEC</span>
+              <h3>{ticket.section}</h3>
             </div>
-          ))}
+            <div>
+              <span>ROW</span>
+              <h3>{ticket.row}</h3>
+            </div>
+            <div>
+              <span>SEAT</span>
+              <h3>{ticket.seat}</h3>
+            </div>
+          </div>
+          <p className="admission">General Admission</p>
+          {error && <p className="error">{error}</p>}
+          <div className="barcode-container">
+            <canvas ref={canvasRef} style={{ display: 'none' }} />
+            {barcodeSrc && !error && (
+              <>
+                <img src={barcodeSrc} alt="SafeTix Barcode" />
+                <div className="scan-effect"></div>
+              </>
+            )}
+          </div>
+          <p className="warning">Screenshots won't get you in.</p>
+          <div className="ticket-navigation">
+            <button onClick={handlePrevTicket} disabled={currentTicketIndex === 0}>
+              &lt;
+            </button>
+            <span>{currentTicketIndex + 1} of {tickets.length}</span>
+            <button onClick={handleNextTicket} disabled={currentTicketIndex === tickets.length - 1}>
+              &gt;
+            </button>
+          </div>
+          <div className="ticket-links">
+            <h3>Individual Ticket Links:</h3>
+            {tickets.map((t, index) => (
+              <div key={t.seatId}>
+                <Link
+                  to={`/${eventId}/${t.seatId}`}
+                  onClick={() => handleTicketSelect(index)}
+                  className={currentTicketIndex === index ? 'active' : ''}
+                >
+                  Ticket for Seat {t.seat}
+                </Link>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
