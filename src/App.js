@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import { db } from './firebase';
 import { collection, getDocs } from 'firebase/firestore';
 import TicketDisplay from './TicketDisplay';
@@ -8,7 +8,6 @@ import './App.css';
 function App() {
   const [events, setEvents] = useState([]);
   const [appError, setAppError] = useState('');
-  const location = useLocation();
 
   useEffect(() => {
     const fetchEvents = async () => {
@@ -26,9 +25,7 @@ function App() {
 
     fetchEvents();
 
-    // Làm mới dữ liệu mỗi 30 giây
     const interval = setInterval(fetchEvents, 30000);
-
     return () => clearInterval(interval);
   }, []);
 
